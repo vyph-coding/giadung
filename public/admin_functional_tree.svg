@@ -1,0 +1,313 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2380 720" width="2380" height="720" style="background:#ffffff; font-family:'Segoe UI', Arial, sans-serif;">
+  <style>
+    .root-box { fill: #ffffff; stroke: #000000; stroke-width: 2.5px; }
+    .node-box { fill: #ffffff; stroke: #000000; stroke-width: 1.5px; }
+    .leaf-box { fill: #ffffff; stroke: #000000; stroke-width: 1.2px; }
+    .conn-line { stroke: #000000; stroke-width: 1.5px; fill: none; }
+    .root-text { font-size: 16px; font-weight: 800; fill: #000000; text-anchor: middle; dominant-baseline: middle; }
+    .node-text { font-size: 12.5px; font-weight: 700; fill: #000000; text-anchor: middle; dominant-baseline: middle; }
+    .leaf-text { font-size: 11px; font-weight: 400; fill: #000000; text-anchor: middle; dominant-baseline: middle; }
+    .title-text { font-size: 20px; font-weight: 800; fill: #000000; text-anchor: middle; letter-spacing: 1px; }
+  </style>
+
+  <!-- Title -->
+  <text x="1190" y="35" class="title-text">SƠ ĐỒ PHÂN RÃ CHỨC NĂNG HỆ THỐNG QUẢN TRỊ (ADMIN)</text>
+
+  <!-- Root Box: Admin -->
+  <rect x="1115" y="60" width="150" height="42" class="root-box" />
+  <text x="1190" y="81" class="root-text">ADMIN</text>
+
+  <!-- Main Trunk Line down -->
+  <line x1="1190" y1="102" x2="1190" y2="135" class="conn-line" style="stroke-width: 2px;" />
+
+  <!-- Horizontal Distribution Line -->
+  <!-- 14 modules, centers at: x = 90 + i * 165 for i=0..13 (min 90, max 2235) -->
+  <line x1="90" y1="135" x2="2290" y2="135" class="conn-line" style="stroke-width: 2px;" />
+
+  <!-- ================= 1. Quản lý tài khoản (cx = 90) ================= -->
+  <line x1="90" y1="135" x2="90" y2="165" class="conn-line" />
+  <rect x="25" y="165" width="130" height="42" class="node-box" />
+  <text x="90" y="186" class="node-text">Quản lý tài khoản</text>
+  <line x1="90" y1="207" x2="90" y2="230" class="conn-line" />
+  <rect x="25" y="230" width="130" height="34" class="leaf-box" />
+  <text x="90" y="247" class="leaf-text">Đăng nhập</text>
+  <line x1="90" y1="264" x2="90" y2="280" class="conn-line" />
+  <rect x="25" y="280" width="130" height="34" class="leaf-box" />
+  <text x="90" y="297" class="leaf-text">Đăng xuất</text>
+  <line x1="90" y1="314" x2="90" y2="330" class="conn-line" />
+  <rect x="25" y="330" width="130" height="34" class="leaf-box" />
+  <text x="90" y="347" class="leaf-text">Đổi mật khẩu</text>
+  <line x1="90" y1="364" x2="90" y2="380" class="conn-line" />
+  <rect x="25" y="380" width="130" height="34" class="leaf-box" />
+  <text x="90" y="397" class="leaf-text">Cập nhật hồ sơ</text>
+
+  <!-- ================= 2. Thống kê & Dashboard (cx = 260) ================= -->
+  <line x1="260" y1="135" x2="260" y2="165" class="conn-line" />
+  <rect x="195" y="165" width="130" height="42" class="node-box" />
+  <text x="260" y="186" class="node-text">Thống kê &amp; BC</text>
+  <line x1="260" y1="207" x2="260" y2="230" class="conn-line" />
+  <rect x="195" y="230" width="130" height="34" class="leaf-box" />
+  <text x="260" y="247" class="leaf-text">Thống kê doanh thu</text>
+  <line x1="260" y1="264" x2="260" y2="280" class="conn-line" />
+  <rect x="195" y="280" width="130" height="34" class="leaf-box" />
+  <text x="260" y="297" class="leaf-text">Thống kê đơn hàng</text>
+  <line x1="260" y1="314" x2="260" y2="330" class="conn-line" />
+  <rect x="195" y="330" width="130" height="34" class="leaf-box" />
+  <text x="260" y="347" class="leaf-text">Sản phẩm bán chạy</text>
+  <line x1="260" y1="364" x2="260" y2="380" class="conn-line" />
+  <rect x="195" y="380" width="130" height="34" class="leaf-box" />
+  <text x="260" y="397" class="leaf-text">Cảnh báo tồn kho</text>
+  <line x1="260" y1="414" x2="260" y2="430" class="conn-line" />
+  <rect x="195" y="430" width="130" height="34" class="leaf-box" />
+  <text x="260" y="447" class="leaf-text">Khách hàng mới</text>
+
+  <!-- ================= 3. Quản lý danh mục (cx = 430) ================= -->
+  <line x1="430" y1="135" x2="430" y2="165" class="conn-line" />
+  <rect x="365" y="165" width="130" height="42" class="node-box" />
+  <text x="430" y="186" class="node-text">Quản lý danh mục</text>
+  <line x1="430" y1="207" x2="430" y2="230" class="conn-line" />
+  <rect x="365" y="230" width="130" height="34" class="leaf-box" />
+  <text x="430" y="247" class="leaf-text">Xem danh mục</text>
+  <line x1="430" y1="264" x2="430" y2="280" class="conn-line" />
+  <rect x="365" y="280" width="130" height="34" class="leaf-box" />
+  <text x="430" y="297" class="leaf-text">Thêm danh mục</text>
+  <line x1="430" y1="314" x2="430" y2="330" class="conn-line" />
+  <rect x="365" y="330" width="130" height="34" class="leaf-box" />
+  <text x="430" y="347" class="leaf-text">Cập nhật danh mục</text>
+  <line x1="430" y1="364" x2="430" y2="380" class="conn-line" />
+  <rect x="365" y="380" width="130" height="34" class="leaf-box" />
+  <text x="430" y="397" class="leaf-text">Xóa danh mục</text>
+
+  <!-- ================= 4. Quản lý sản phẩm (cx = 600) ================= -->
+  <line x1="600" y1="135" x2="600" y2="165" class="conn-line" />
+  <rect x="535" y="165" width="130" height="42" class="node-box" />
+  <text x="600" y="186" class="node-text">Quản lý sản phẩm</text>
+  <line x1="600" y1="207" x2="600" y2="230" class="conn-line" />
+  <rect x="535" y="230" width="130" height="34" class="leaf-box" />
+  <text x="600" y="247" class="leaf-text">Xem sản phẩm</text>
+  <line x1="600" y1="264" x2="600" y2="280" class="conn-line" />
+  <rect x="535" y="280" width="130" height="34" class="leaf-box" />
+  <text x="600" y="297" class="leaf-text">Thêm sản phẩm</text>
+  <line x1="600" y1="314" x2="600" y2="330" class="conn-line" />
+  <rect x="535" y="330" width="130" height="34" class="leaf-box" />
+  <text x="600" y="347" class="leaf-text">Cập nhật sản phẩm</text>
+  <line x1="600" y1="364" x2="600" y2="380" class="conn-line" />
+  <rect x="535" y="380" width="130" height="34" class="leaf-box" />
+  <text x="600" y="397" class="leaf-text">Xóa sản phẩm</text>
+  <line x1="600" y1="414" x2="600" y2="430" class="conn-line" />
+  <rect x="535" y="430" width="130" height="34" class="leaf-box" />
+  <text x="600" y="447" class="leaf-text">Quản lý biến thể</text>
+  <line x1="600" y1="464" x2="600" y2="480" class="conn-line" />
+  <rect x="535" y="480" width="130" height="34" class="leaf-box" />
+  <text x="600" y="497" class="leaf-text">Quản lý ảnh SP</text>
+  <line x1="600" y1="514" x2="600" y2="530" class="conn-line" />
+  <rect x="535" y="530" width="130" height="34" class="leaf-box" />
+  <text x="600" y="547" class="leaf-text">Tìm kiếm &amp; lọc SP</text>
+
+  <!-- ================= 5. Quản lý đơn hàng (cx = 770) ================= -->
+  <line x1="770" y1="135" x2="770" y2="165" class="conn-line" />
+  <rect x="705" y="165" width="130" height="42" class="node-box" />
+  <text x="770" y="186" class="node-text">Quản lý đơn hàng</text>
+  <line x1="770" y1="207" x2="770" y2="230" class="conn-line" />
+  <rect x="705" y="230" width="130" height="34" class="leaf-box" />
+  <text x="770" y="247" class="leaf-text">Xem đơn hàng</text>
+  <line x1="770" y1="264" x2="770" y2="280" class="conn-line" />
+  <rect x="705" y="280" width="130" height="34" class="leaf-box" />
+  <text x="770" y="297" class="leaf-text">Cập nhật trạng thái</text>
+  <line x1="770" y1="314" x2="770" y2="330" class="conn-line" />
+  <rect x="705" y="330" width="130" height="34" class="leaf-box" />
+  <text x="770" y="347" class="leaf-text">Phân công Shipper</text>
+  <line x1="770" y1="364" x2="770" y2="380" class="conn-line" />
+  <rect x="705" y="380" width="130" height="34" class="leaf-box" />
+  <text x="770" y="397" class="leaf-text">Quét QR giao hàng</text>
+  <line x1="770" y1="414" x2="770" y2="430" class="conn-line" />
+  <rect x="705" y="430" width="130" height="34" class="leaf-box" />
+  <text x="770" y="447" class="leaf-text">In hóa đơn / phiếu</text>
+  <line x1="770" y1="464" x2="770" y2="480" class="conn-line" />
+  <rect x="705" y="480" width="130" height="34" class="leaf-box" />
+  <text x="770" y="497" class="leaf-text">Gửi lại biên lai</text>
+  <line x1="770" y1="514" x2="770" y2="530" class="conn-line" />
+  <rect x="705" y="530" width="130" height="34" class="leaf-box" />
+  <text x="770" y="547" class="leaf-text">Tìm kiếm &amp; lọc đơn</text>
+
+  <!-- ================= 6. Bảng kê COD (cx = 940) ================= -->
+  <line x1="940" y1="135" x2="940" y2="165" class="conn-line" />
+  <rect x="875" y="165" width="130" height="42" class="node-box" />
+  <text x="940" y="186" class="node-text">Bảng kê COD</text>
+  <line x1="940" y1="207" x2="940" y2="230" class="conn-line" />
+  <rect x="875" y="230" width="130" height="34" class="leaf-box" />
+  <text x="940" y="247" class="leaf-text">Xem bảng kê COD</text>
+  <line x1="940" y1="264" x2="940" y2="280" class="conn-line" />
+  <rect x="875" y="280" width="130" height="34" class="leaf-box" />
+  <text x="940" y="297" class="leaf-text">Lập bảng kê mới</text>
+  <line x1="940" y1="314" x2="940" y2="330" class="conn-line" />
+  <rect x="875" y="330" width="130" height="34" class="leaf-box" />
+  <text x="940" y="347" class="leaf-text">Đối soát đơn COD</text>
+  <line x1="940" y1="364" x2="940" y2="380" class="conn-line" />
+  <rect x="875" y="380" width="130" height="34" class="leaf-box" />
+  <text x="940" y="397" class="leaf-text">Duyệt bảng kê COD</text>
+
+  <!-- ================= 7. Quản lý bảo hành (cx = 1110) ================= -->
+  <line x1="1110" y1="135" x2="1110" y2="165" class="conn-line" />
+  <rect x="1045" y="165" width="130" height="42" class="node-box" />
+  <text x="1110" y="186" class="node-text">Quản lý bảo hành</text>
+  <line x1="1110" y1="207" x2="1110" y2="230" class="conn-line" />
+  <rect x="1045" y="230" width="130" height="34" class="leaf-box" />
+  <text x="1110" y="247" class="leaf-text">Xem phiếu BH</text>
+  <line x1="1110" y1="264" x2="1110" y2="280" class="conn-line" />
+  <rect x="1045" y="280" width="130" height="34" class="leaf-box" />
+  <text x="1110" y="297" class="leaf-text">Cập nhật tiến độ BH</text>
+  <line x1="1110" y1="314" x2="1110" y2="330" class="conn-line" />
+  <rect x="1045" y="330" width="130" height="34" class="leaf-box" />
+  <text x="1110" y="347" class="leaf-text">In phiếu tiếp nhận</text>
+  <line x1="1110" y1="364" x2="1110" y2="380" class="conn-line" />
+  <rect x="1045" y="380" width="130" height="34" class="leaf-box" />
+  <text x="1110" y="397" class="leaf-text">Xóa phiếu BH</text>
+  <line x1="1110" y1="414" x2="1110" y2="430" class="conn-line" />
+  <rect x="1045" y="430" width="130" height="34" class="leaf-box" />
+  <text x="1110" y="447" class="leaf-text">Tra cứu &amp; tìm kiếm</text>
+
+  <!-- ================= 8. Phiếu tư vấn khách (cx = 1280) ================= -->
+  <line x1="1280" y1="135" x2="1280" y2="165" class="conn-line" />
+  <rect x="1215" y="165" width="130" height="42" class="node-box" />
+  <text x="1280" y="186" class="node-text">Tư vấn khách hàng</text>
+  <line x1="1280" y1="207" x2="1280" y2="230" class="conn-line" />
+  <rect x="1215" y="230" width="130" height="34" class="leaf-box" />
+  <text x="1280" y="247" class="leaf-text">Xem phiếu tư vấn</text>
+  <line x1="1280" y1="264" x2="1280" y2="280" class="conn-line" />
+  <rect x="1215" y="280" width="130" height="34" class="leaf-box" />
+  <text x="1280" y="297" class="leaf-text">Phân công nhân viên</text>
+  <line x1="1280" y1="314" x2="1280" y2="330" class="conn-line" />
+  <rect x="1215" y="330" width="130" height="34" class="leaf-box" />
+  <text x="1280" y="347" class="leaf-text">Cập nhật kết quả</text>
+  <line x1="1280" y1="364" x2="1280" y2="380" class="conn-line" />
+  <rect x="1215" y="380" width="130" height="34" class="leaf-box" />
+  <text x="1280" y="397" class="leaf-text">Hoàn tất tư vấn</text>
+  <line x1="1280" y1="414" x2="1280" y2="430" class="conn-line" />
+  <rect x="1215" y="430" width="130" height="34" class="leaf-box" />
+  <text x="1280" y="447" class="leaf-text">Xóa phiếu tư vấn</text>
+
+  <!-- ================= 9. Kế toán & Thuế (cx = 1450) ================= -->
+  <line x1="1450" y1="135" x2="1450" y2="165" class="conn-line" />
+  <rect x="1385" y="165" width="130" height="42" class="node-box" />
+  <text x="1450" y="186" class="node-text">Kế toán &amp; Thuế</text>
+  <line x1="1450" y1="207" x2="1450" y2="230" class="conn-line" />
+  <rect x="1385" y="230" width="130" height="34" class="leaf-box" />
+  <text x="1450" y="247" class="leaf-text">Quyết toán thuế</text>
+  <line x1="1450" y1="264" x2="1450" y2="280" class="conn-line" />
+  <rect x="1385" y="280" width="130" height="34" class="leaf-box" />
+  <text x="1450" y="297" class="leaf-text">Báo cáo doanh thu</text>
+  <line x1="1450" y1="314" x2="1450" y2="330" class="conn-line" />
+  <rect x="1385" y="330" width="130" height="34" class="leaf-box" />
+  <text x="1450" y="347" class="leaf-text">Đối soát PayOS</text>
+  <line x1="1450" y1="364" x2="1450" y2="380" class="conn-line" />
+  <rect x="1385" y="380" width="130" height="34" class="leaf-box" />
+  <text x="1450" y="397" class="leaf-text">Xuất báo cáo thuế</text>
+  <line x1="1450" y1="414" x2="1450" y2="430" class="conn-line" />
+  <rect x="1385" y="430" width="130" height="34" class="leaf-box" />
+  <text x="1450" y="447" class="leaf-text">Xuất file đối soát</text>
+
+  <!-- ================= 10. Quản lý khách hàng (cx = 1620) ================= -->
+  <line x1="1620" y1="135" x2="1620" y2="165" class="conn-line" />
+  <rect x="1555" y="165" width="130" height="42" class="node-box" />
+  <text x="1620" y="186" class="node-text">Quản lý KH</text>
+  <line x1="1620" y1="207" x2="1620" y2="230" class="conn-line" />
+  <rect x="1555" y="230" width="130" height="34" class="leaf-box" />
+  <text x="1620" y="247" class="leaf-text">Xem khách hàng</text>
+  <line x1="1620" y1="264" x2="1620" y2="280" class="conn-line" />
+  <rect x="1555" y="280" width="130" height="34" class="leaf-box" />
+  <text x="1620" y="297" class="leaf-text">Xem lịch sử chi tiêu</text>
+  <line x1="1620" y1="314" x2="1620" y2="330" class="conn-line" />
+  <rect x="1555" y="330" width="130" height="34" class="leaf-box" />
+  <text x="1620" y="347" class="leaf-text">Khóa / Mở tài khoản</text>
+  <line x1="1620" y1="364" x2="1620" y2="380" class="conn-line" />
+  <rect x="1555" y="380" width="130" height="34" class="leaf-box" />
+  <text x="1620" y="397" class="leaf-text">Xóa khách hàng</text>
+  <line x1="1620" y1="414" x2="1620" y2="430" class="conn-line" />
+  <rect x="1555" y="430" width="130" height="34" class="leaf-box" />
+  <text x="1620" y="447" class="leaf-text">Tìm kiếm khách hàng</text>
+
+  <!-- ================= 11. Quản lý ưu đãi (cx = 1790) ================= -->
+  <line x1="1790" y1="135" x2="1790" y2="165" class="conn-line" />
+  <rect x="1725" y="165" width="130" height="42" class="node-box" />
+  <text x="1790" y="186" class="node-text">Quản lý ưu đãi</text>
+  <line x1="1790" y1="207" x2="1790" y2="230" class="conn-line" />
+  <rect x="1725" y="230" width="130" height="34" class="leaf-box" />
+  <text x="1790" y="247" class="leaf-text">Xem voucher</text>
+  <line x1="1790" y1="264" x2="1790" y2="280" class="conn-line" />
+  <rect x="1725" y="280" width="130" height="34" class="leaf-box" />
+  <text x="1790" y="297" class="leaf-text">Tạo voucher mới</text>
+  <line x1="1790" y1="314" x2="1790" y2="330" class="conn-line" />
+  <rect x="1725" y="330" width="130" height="34" class="leaf-box" />
+  <text x="1790" y="347" class="leaf-text">Cập nhật voucher</text>
+  <line x1="1790" y1="364" x2="1790" y2="380" class="conn-line" />
+  <rect x="1725" y="380" width="130" height="34" class="leaf-box" />
+  <text x="1790" y="397" class="leaf-text">Kích hoạt / Tắt mã</text>
+  <line x1="1790" y1="414" x2="1790" y2="430" class="conn-line" />
+  <rect x="1725" y="430" width="130" height="34" class="leaf-box" />
+  <text x="1790" y="447" class="leaf-text">Tặng voucher</text>
+  <line x1="1790" y1="464" x2="1790" y2="480" class="conn-line" />
+  <rect x="1725" y="480" width="130" height="34" class="leaf-box" />
+  <text x="1790" y="497" class="leaf-text">Xóa voucher</text>
+
+  <!-- ================= 12. Quản lý tin tức (cx = 1960) ================= -->
+  <line x1="1960" y1="135" x2="1960" y2="165" class="conn-line" />
+  <rect x="1895" y="165" width="130" height="42" class="node-box" />
+  <text x="1960" y="186" class="node-text">Quản lý tin tức</text>
+  <line x1="1960" y1="207" x2="1960" y2="230" class="conn-line" />
+  <rect x="1895" y="230" width="130" height="34" class="leaf-box" />
+  <text x="1960" y="247" class="leaf-text">Xem tin tức</text>
+  <line x1="1960" y1="264" x2="1960" y2="280" class="conn-line" />
+  <rect x="1895" y="280" width="130" height="34" class="leaf-box" />
+  <text x="1960" y="297" class="leaf-text">Đăng bài mới</text>
+  <line x1="1960" y1="314" x2="1960" y2="330" class="conn-line" />
+  <rect x="1895" y="330" width="130" height="34" class="leaf-box" />
+  <text x="1960" y="347" class="leaf-text">Cập nhật bài viết</text>
+  <line x1="1960" y1="364" x2="1960" y2="380" class="conn-line" />
+  <rect x="1895" y="380" width="130" height="34" class="leaf-box" />
+  <text x="1960" y="397" class="leaf-text">Bật / Ẩn bài viết</text>
+  <line x1="1960" y1="414" x2="1960" y2="430" class="conn-line" />
+  <rect x="1895" y="430" width="130" height="34" class="leaf-box" />
+  <text x="1960" y="447" class="leaf-text">Xóa bài viết</text>
+
+  <!-- ================= 13. Quản lý nhân sự (cx = 2130) ================= -->
+  <line x1="2130" y1="135" x2="2130" y2="165" class="conn-line" />
+  <rect x="2065" y="165" width="130" height="42" class="node-box" />
+  <text x="2130" y="186" class="node-text">Quản lý nhân sự</text>
+  <line x1="2130" y1="207" x2="2130" y2="230" class="conn-line" />
+  <rect x="2065" y="230" width="130" height="34" class="leaf-box" />
+  <text x="2130" y="247" class="leaf-text">Xem nhân viên</text>
+  <line x1="2130" y1="264" x2="2130" y2="280" class="conn-line" />
+  <rect x="2065" y="280" width="130" height="34" class="leaf-box" />
+  <text x="2130" y="297" class="leaf-text">Thêm nhân viên mới</text>
+  <line x1="2130" y1="314" x2="2130" y2="330" class="conn-line" />
+  <rect x="2065" y="330" width="130" height="34" class="leaf-box" />
+  <text x="2130" y="347" class="leaf-text">Phân quyền chức vụ</text>
+  <line x1="2130" y1="364" x2="2130" y2="380" class="conn-line" />
+  <rect x="2065" y="380" width="130" height="34" class="leaf-box" />
+  <text x="2130" y="397" class="leaf-text">Cập nhật nhân viên</text>
+  <line x1="2130" y1="414" x2="2130" y2="430" class="conn-line" />
+  <rect x="2065" y="430" width="130" height="34" class="leaf-box" />
+  <text x="2130" y="447" class="leaf-text">Khóa / Mở tài khoản</text>
+  <line x1="2130" y1="464" x2="2130" y2="480" class="conn-line" />
+  <rect x="2065" y="480" width="130" height="34" class="leaf-box" />
+  <text x="2130" y="497" class="leaf-text">Xóa nhân viên</text>
+
+  <!-- ================= 14. Lịch trực bán hàng (cx = 2290) ================= -->
+  <line x1="2290" y1="135" x2="2290" y2="165" class="conn-line" />
+  <rect x="2225" y="165" width="130" height="42" class="node-box" />
+  <text x="2290" y="186" class="node-text">Lịch trực bán hàng</text>
+  <line x1="2290" y1="207" x2="2290" y2="230" class="conn-line" />
+  <rect x="2225" y="230" width="130" height="34" class="leaf-box" />
+  <text x="2290" y="247" class="leaf-text">Xem lịch trực tuần</text>
+  <line x1="2290" y1="264" x2="2290" y2="280" class="conn-line" />
+  <rect x="2225" y="280" width="130" height="34" class="leaf-box" />
+  <text x="2290" y="297" class="leaf-text">Phân ca trực</text>
+  <line x1="2290" y1="314" x2="2290" y2="330" class="conn-line" />
+  <rect x="2225" y="330" width="130" height="34" class="leaf-box" />
+  <text x="2290" y="347" class="leaf-text">Cập nhật ca trực</text>
+  <line x1="2290" y1="364" x2="2290" y2="380" class="conn-line" />
+  <rect x="2225" y="380" width="130" height="34" class="leaf-box" />
+  <text x="2290" y="397" class="leaf-text">Xóa ca trực</text>
+
+</svg>

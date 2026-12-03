@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sơ Đồ Phân Rã Chức Năng Admin - Project GiaDụng</title>
+    <style>
+        @page {
+            size: A3 landscape;
+            margin: 10mm;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+            color: #000000;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            padding: 24px;
+        }
+
+        .action-toolbar {
+            position: fixed;
+            top: 16px;
+            right: 24px;
+            display: flex;
+            gap: 10px;
+            background: #ffffff;
+            padding: 10px 16px;
+            border: 2px solid #000000;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            z-index: 9999;
+        }
+
+        .btn {
+            background: #ffffff;
+            color: #000000;
+            border: 1.5px solid #000000;
+            padding: 8px 16px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+
+        .btn:hover {
+            background: #000000;
+            color: #ffffff;
+        }
+
+        .canvas-container {
+            background: #ffffff;
+            padding: 40px;
+            border: 2px solid #000000;
+            margin: 0 auto;
+            min-width: 1750px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .diagram-title {
+            text-align: center;
+            font-size: 24px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #000000;
+            padding-bottom: 15px;
+        }
+
+        /* Functional Tree Layout */
+        .tree {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+        }
+
+        /* Root Box (Admin) */
+        .root-box {
+            border: 2px solid #000000;
+            background: #ffffff;
+            padding: 12px 32px;
+            font-size: 17px;
+            font-weight: 800;
+            text-transform: uppercase;
+            text-align: center;
+            min-width: 160px;
+            position: relative;
+        }
+
+        /* Trunk line below Admin */
+        .trunk-line {
+            width: 2px;
+            height: 30px;
+            background: #000000;
+        }
+
+        /* Horizontal distribution bus bar */
+        .bus-wrapper {
+            position: relative;
+            width: calc(100% - 70px);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .horizontal-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #000000;
+        }
+
+        /* Module Columns */
+        .module-col {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            width: 120px;
+            padding-top: 25px; /* space from horizontal bar */
+        }
+
+        /* Vertical line from bus bar to module header */
+        .module-col::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 2px;
+            height: 25px;
+            background: #000000;
+            transform: translateX(-50%);
+        }
+
+        /* Module Header Box */
+        .module-header {
+            border: 1.5px solid #000000;
+            background: #ffffff;
+            padding: 8px 6px;
+            font-size: 13px;
+            font-weight: 700;
+            text-align: center;
+            width: 100%;
+            min-height: 54px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            line-height: 1.3;
+        }
+
+        /* Line connecting header to first sub item */
+        .connector-line {
+            width: 2px;
+            height: 20px;
+            background: #000000;
+        }
+
+        /* Sub items vertical list */
+        .sub-list {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            position: relative;
+        }
+
+        .sub-item {
+            border: 1.5px solid #000000;
+            background: #ffffff;
+            padding: 6px 4px;
+            font-size: 11.5px;
+            text-align: center;
+            width: 100%;
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1.25;
+            position: relative;
+            margin-bottom: 14px;
+        }
+
+        /* Line between sub items */
+        .sub-item:not(:last-child)::after {
+            content: "";
+            position: absolute;
+            bottom: -14px;
+            left: 50%;
+            width: 2px;
+            height: 14px;
+            background: #000000;
+            transform: translateX(-50%);
+        }
+
+        /* Print styles */
+        @media print {
+            body {
+                background: #ffffff;
+                padding: 0;
+            }
+            .action-toolbar {
+                display: none;
+            }
+            .canvas-container {
+                border: none;
+                box-shadow: none;
+                padding: 0;
+                min-width: 100%;
+            }
+            .diagram-title {
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="action-toolbar">
+        <button class="btn" onclick="window.print()">🖨️ In / Xuất PDF</button>
+        <button class="btn" onclick="toggleOrientation()">🔄 Chuyển Dọc / Ngang</button>
+    </div>
+
+    <div class="canvas-container" id="printableArea">
+        <h1 class="diagram-title">SƠ ĐỒ PHÂN RÃ CHỨC NĂNG HỆ THỐNG QUẢN TRỊ (ADMIN) - DỰ ÁN SHOP GIA DỤNG</h1>
+
+        <div class="tree">
+            <!-- Root Box -->
+            <div class="root-box">ADMIN</div>
+            <div class="trunk-line"></div>
+
+            <!-- Horizontal bus bar with module columns -->
+            <div class="bus-wrapper">
+                <div class="horizontal-bar"></div>
+
+                <!-- 1. Tài khoản -->
+                <div class="module-col">
+                    <div class="module-header">Quản lý<br>tài khoản</div>
+                    <div class="connector-line"></div>
+                    <div class="sub-list">
+                        <div class="sub-item">Đăng nhập</div>
+                        <div class="sub-item">Đăng xuất</div>
+                        <div class="sub-item">Đổi mật khẩu</div>
+                        <div class="sub-item">Cập nhật hồ sơ</div>
+                    </div>
+                </div>
+
+                <!-- 2. Dashboard & Thống kê -->
+                <div class="module-col">
+                    <div class="module-header">Thống kê &<br>Dashboard</div>
+                    <div class="connector-line"></div>
+                    <div class="sub-list">
+                        <div class="sub-item">Thống kê doanh thu</div>
+                        <div class="sub-item">Thống kê đơn hàng</div>
+                        <div class="sub-item">Sản phẩm bán chạy</div>
+                        <div class="sub-item">Cảnh báo tồn kho</div>
+                        <div class="sub-item">Khách hàng mới</div>
+                    </div>
+                </div>
+
+                <!-- 3. Quản lý danh mục -->
+                <div class="module-col">
+                    <div class="module-header">Quản lý<br>danh mục</div>
+                    <div class="connector-line"></div>
+                    <div class="sub-list">
+                        <div class="sub-item">Xem danh mục</div>
+                        <div class="sub-item">Thêm danh mục</div>
+                        <div class="sub-item">Cập nhật danh mục</div>
+                        <div class="sub-item">Xóa danh mục</div>
+                    </div>
+                </div>
+
+                <!-- 4. Quản lý sản phẩm -->
+                <div class="module-col">
+                    <div class="module-header">Quản lý<br>sản phẩm</div>
+                    <div class="connector-line"></div>
+                    <div class="sub-list">
+                        <div class="sub-item">Xem sản phẩm</div>
+                        <div class="sub-item">Thêm sản phẩm</div>
+                        <div class="sub-item">Cập nhật sản phẩm</div>
+                        <div class="sub-item">Xóa sản phẩm</div>
+                        <div class="sub-item">Quản lý biến thể</div>
+                        <div class="sub-item">Quản lý thư viện ảnh</div>
+                        <div class="sub-item">Tìm kiếm & lọc</div>
+                    </div>
+                </div>
+
+                <!-- 5. Quản lý đơn hàng -->
+                <div class="module-col">
+                    <div class="module-header">Quản lý<br>đơn hàng</div>
+                    <div class="connector-line"></div>
+                    <div class="sub-list">
+                        <div class="sub-item">Xem đơn hàng</div>
+                        <div class="sub-item">Cập nhật trạng thái</div>
+                        <div class="sub-item">Phân công Shipper</div>
+                        <div class="sub-item">Quét mã QR giao hàng</div>
+                        <div class="sub-item">In hóa đơn / phiếu</div>
+                        <div class="sub-item">Gửi lại biên lai</div>
+                        <div class="sub-item">Tìm kiếm & lọc đơn</div>
+                    </div>
+                </div>
+
+                <!-- 6. Bảng kê nộp COD -->
+                <div class="module-col">
+                    <div class="module-header">Bảng kê<br>nộp COD</div>
+                    <div class="connector-line"></div>
+                    <div class="sub-list">
+                        <div class="sub-item">Xem bảng kê COD</div>
+                        <div class="sub-item">Lập bảng kê nộp COD</div>
+                        <div class="sub-item">Chi tiết đối soát COD</div>
+                        <div class="sub-item">Phê duyệt / Từ chối</div>
+                    </div>
+                </div>
+
+                <!-- 7. Quản lý bảo hành -->
+                <div class="module-col">
+                    <div class="module-header">Quản lý<br>bảo hành</div>
+                    <div class="connector-line"></div>
+                    <div class="sub-list">
+                        <div class="sub-item">Xem phiếu bảo hành</div>
+                        <div class="sub-item">Cập nhật tiến độ</div>
+                        <div class="sub-item">In phiếu tiếp nhận</div>
+                        <div class="sub-item">Xóa phiếu bảo hành</div>
+                        <div class="sub-item">Tra cứu & tìm kiếm</div>
+                    </div>
+                </div>
+
+                <!-- 8. Tư vấn khách hàng -->
+                <div class="module-col">
+                    <div class="module-header">Tư vấn<br>khách hàng</div>
+                    <div class="connector-line"></div>
+                    <div class="sub-list">
+                        <div class="sub-item">Xem phiếu tư vấn</div>
+                        <div class="sub-item">Phân công nhân viên</div>
+                        <div class="sub-item">Cập nhật trạng thái</div>
+                        <div class="sub-item">Hoàn tất tư vấn</div>
+                        <div class="sub-item">Xóa phiếu tư vấn</div>
+                    </div>
+                </div>
+
+                <!-- 9. Kế toán & Thuế -->
+                <div class="module-col">
+                    <div class="module-header">Kế toán &<br>Thuế</div>
+                    <div class="connector-line"></div>
+                    <div class="sub-list">
+                        <div class="sub-item">Quyết toán thuế</div>
+                        <div class="sub-item">Báo cáo doanh thu</div>
+                        <div class="sub-item">Đối soát cổng PayOS</div>
+                        <div class="sub-item">Xuất báo cáo thuế</div>
+                        <div class="sub-item">Xuất file đối soát</div>
+                    </div>
+                </div>
+
+                <!-- 10. Quản lý khách hàng -->
+                <div class="module-col">
+                    <div class="module-header">Quản lý<br>khách hàng</div>
+                    <div class="connector-line"></div>
+                    <div class="sub-list">
+                        <div class="sub-item">Xem khách hàng</div>
+                        <div class="sub-item">Xem lịch sử chi tiêu</div>
+                        <div class="sub-item">Khóa / Mở tài khoản</div>
+                        <div class="sub-item">Xóa khách hàng</div>
+                        <div class="sub-item">Tìm kiếm khách hàng</div>
+                    </div>
+                </div>
+
+                <!-- 11. Quản lý ưu đãi -->
+                <div class="module-col">
+                    <div class="module-header">Quản lý<br>ưu đãi & voucher</div>
+                    <div class="connector-line"></div>
+                    <div class="sub-list">
+                        <div class="sub-item">Xem danh sách voucher</div>
+                        <div class="sub-item">Tạo voucher mới</div>
+                        <div class="sub-item">Cập nhật voucher</div>
+                        <div class="sub-item">Kích hoạt / Tắt mã</div>
+                        <div class="sub-item">Tặng voucher cho khách</div>
+                        <div class="sub-item">Xóa voucher</div>
+                    </div>
+                </div>
+
+                <!-- 12. Quản lý tin tức -->
+                <div class="module-col">
+                    <div class="module-header">Quản lý<br>tin tức</div>
+                    <div class="connector-line"></div>
+                    <div class="sub-list">
+                        <div class="sub-item">Xem tin tức</div>
+                        <div class="sub-item">Đăng bài viết mới</div>
+                        <div class="sub-item">Cập nhật bài viết</div>
+                        <div class="sub-item">Bật / Ẩn bài viết</div>
+                        <div class="sub-item">Xóa bài viết</div>
+                    </div>
+                </div>
+
+                <!-- 13. Quản lý nhân sự -->
+                <div class="module-col">
+                    <div class="module-header">Quản lý<br>nhân sự</div>
+                    <div class="connector-line"></div>
+                    <div class="sub-list">
+                        <div class="sub-item">Xem nhân viên</div>
+                        <div class="sub-item">Thêm nhân viên mới</div>
+                        <div class="sub-item">Phân quyền chức vụ</div>
+                        <div class="sub-item">Cập nhật nhân viên</div>
+                        <div class="sub-item">Khóa / Mở tài khoản</div>
+                        <div class="sub-item">Xóa nhân viên</div>
+                    </div>
+                </div>
+
+                <!-- 14. Lịch trực bán hàng -->
+                <div class="module-col">
+                    <div class="module-header">Lịch trực<br>bán hàng</div>
+                    <div class="connector-line"></div>
+                    <div class="sub-list">
+                        <div class="sub-item">Xem lịch trực tuần</div>
+                        <div class="sub-item">Phân ca trực</div>
+                        <div class="sub-item">Cập nhật ca trực</div>
+                        <div class="sub-item">Xóa ca trực</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleOrientation() {
+            const container = document.getElementById('printableArea');
+            if (container.style.transform === 'rotate(90deg)') {
+                container.style.transform = 'none';
+                container.style.transformOrigin = 'initial';
+                container.style.marginTop = '0';
+            } else {
+                container.style.transformOrigin = 'top left';
+                container.style.transform = 'rotate(90deg) translateY(-100%)';
+            }
+        }
+    </script>
+</body>
+</html>
